@@ -1,0 +1,15 @@
+{
+  "name": "kaizen-system",
+  "version": "1.0.0",
+  "description": "Kaizen System \u2013 Calisthenics PWA",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "web-push": "^3.6.7"
+  },
+  "private": true,
+  "type": "module"
+}
