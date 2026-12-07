@@ -231,6 +231,21 @@ const LIB={
   ['Hollow Hold','s',15,40,0,'Rücken am Boden, Arme und Beine gestreckt knapp über dem Boden.','jackknife-sit-up'],
   ['Beinheben liegend','r',8,15,0,'Beine gestreckt bis 90° heben, langsam ablassen, nicht ablegen.','reverse-crunch'],
   ['Hollow Rocks','r',10,20,0,'In der Hollow-Position vor und zurück schaukeln.','jackknife-sit-up']],
+ chin:[['Toter Hang','s',20,45,0,'An die Stange hängen, Schultern leicht aktiv (nicht bis zu den Ohren hochziehen). Griff und Schultern gewöhnen.','scapular-pull-up'],
+  ['Scapula-Klimmzug','r',6,12,0,'Arme gestreckt lassen, nur die Schulterblätter nach unten ziehen – der Körper hebt sich ein paar Zentimeter.','scapular-pull-up'],
+  ['Negativer Klimmzug','r',3,6,0,'Mit Stuhl hoch, Kinn über der Stange starten, 4–5 Sek kontrolliert absenken.','chin-up'],
+  ['Chin-up (Untergriff)','r',3,8,0,'Handflächen zu dir, Brust zur Stange, unten komplett strecken.','chin-up'],
+  ['Klimmzug','r',4,10,0,'Obergriff, etwas breiter als schulterbreit. Kein Schwung, Kinn über die Stange.','pullups'],
+  ['Klimmzug, 3 Sek runter','r',5,10,0,'Explosiv hoch, 3 Sek langsam ablassen.','pullups'],
+  ['Archer-Klimmzug','r',3,6,1,'Zu einer Hand ziehen, der andere Arm bleibt fast gestreckt. Pro Seite.','side-to-side-chins']],
+ dips:[['Stuhl-Dips, Knie gebeugt','r',8,15,0,'Hände hinten auf einen stabilen Stuhl, Füße am Boden. Ellbogen nach hinten beugen bis ca. 90°.','bench-dips'],
+  ['Stuhl-Dips, Beine gestreckt','r',8,15,0,'Wie zuvor, Beine gestreckt – mehr Gewicht auf den Armen.','bench-dips'],
+  ['Negative Dips','r',3,6,0,'Am Türreck (am Boden, falls dein Modell das kann) oder zwischen zwei stabilen Stühlen: oben starten, 4 Sek absenken.','dips-triceps'],
+  ['Dips','r',4,10,0,'Oberkörper leicht nach vorn, bis ca. 90° runter, kräftig hoch. Schultern weg von den Ohren.','dips-triceps'],
+  ['Dips, 3 Sek runter','r',6,12,0,'Langsam ablassen, unten kurz halten, hoch.','parallel-bar-dip']],
+ hang:[['Hängendes Knieheben','r',6,12,0,'An der Stange hängen, Knie zur Brust ziehen, ohne zu schwingen. Langsam ablassen.','hanging-leg-raise'],
+  ['Hängendes Beinheben','r',5,10,0,'Beine gestreckt bis mindestens 90° heben. Becken einrollen.','hanging-leg-raise'],
+  ['Toes to Bar','r',3,8,0,'Füße bis zur Stange. Kontrolle vor Höhe.','hanging-pike']],
  cond:[['Marschieren mit Armen','s',30,60,0,'Knie hoch, Arme kräftig mitschwingen.','fast-skipping'],
   ['Hampelmann','s',30,45,0,'Locker auf den Fußballen, ruhig atmen.','rope-jumping'],
   ['Skater-Sprünge','s',30,45,0,'Seitlich von Bein zu Bein, weich landen – wie Richtungswechsel auf dem Platz.','lateral-bound'],
@@ -238,15 +253,15 @@ const LIB={
   ['Burpee','r',8,15,0,'Mit Liegestütz unten. Form vor Tempo.','mountain-climbers'],
   ['Squat Jumps','r',8,15,0,'Tief, explosiv hoch, weich landen. Antritt-Training.','freehand-jump-squat']]
 };
-const PN={push:'Drücken',pull:'Ziehen',squat:'Beine',hinge:'Beinrückseite',add:'Leiste',core:'Rumpf',cond:'Kondition'};
+const PN={chin:'Klimmzug',dips:'Dips',hang:'Core an der Stange',push:'Drücken',pull:'Ziehen',squat:'Beine',hinge:'Beinrückseite',add:'Leiste',core:'Rumpf',cond:'Kondition'};
 const ARC=['','Erwachen','Schmiede','Durchbruch','Meisterweg'];
 const BELTS=[[1,'E','Erwachter'],[5,'D','Jäger'],[10,'C','Krieger'],[16,'B','Elite'],[23,'A','Champion'],[32,'S','Monarch']];
 const QUESTS=[['steps','8.000 Schritte',20],['stand','3 Bewegungspausen im Büro',15],['hip','Hüftbeuger dehnen, je Seite 45 Sek',15],['protein','Protein in jeder Mahlzeit',15],['water','2,5 L Wasser',10],['sleep','7+ Stunden Schlaf',15],['sweets','Kein Süßes nach 20 Uhr',15],['tspine','2 Min Brustwirbel-Mobility am Schreibtisch',10]];
 const LINES=['Langsam ist auch schnell – Hauptsache, du gehst weiter.','Der Körper vergisst nichts. Jeder Satz zählt.','Heute ist kein Rekord nötig. Nur erscheinen.','Ein Meister ist ein Schüler, der nie aufgehört hat.','Disziplin ist Motivation, die gelernt hat zu warten.','Eine kleine Glut, jeden Tag – daraus wird ein Feuer.','Dein Gegner ist der, der du gestern warst.','Auf dem Platz zählt, was du hier aufbaust.'];
-const ACH=[['first','Erster Schritt','Erste Einheit'],['w5','Fünf Einheiten','5 Trainings'],['w25','Unermüdlich','25 Trainings'],['w60','Eiserner Wille','60 Trainings'],['flame7','Unbeugsam','7 aktive Tage am Stück'],['week4','Vier Wochen','4 Wochenziele in Folge'],['boss1','Prüfling','Erste Rang-Prüfung bestanden'],['tech','Durchbruch','Erste neue Technik'],['realpush','Echte Liegestütz','Liegestütz freigeschaltet'],['push500','500 Drücker','500 Wdh. Drücken'],['nordic','Hamstring-Schild','Nordic Curls freigeschaltet'],['ball5','Ballkünstler','5× Fußball geloggt'],['q30','Disziplin','30 Tages-Quests']];
+const ACH=[['first','Erster Schritt','Erste Einheit'],['w5','Fünf Einheiten','5 Trainings'],['w25','Unermüdlich','25 Trainings'],['w60','Eiserner Wille','60 Trainings'],['flame7','Unbeugsam','7 aktive Tage am Stück'],['week4','Vier Wochen','4 Wochenziele in Folge'],['boss1','Prüfling','Erste Rang-Prüfung bestanden'],['tech','Durchbruch','Erste neue Technik'],['realpush','Echte Liegestütz','Liegestütz freigeschaltet'],['push500','500 Drücker','500 Wdh. Drücken'],['nordic','Hamstring-Schild','Nordic Curls freigeschaltet'],['ball5','Ballkünstler','5× Fußball geloggt'],['q30','Disziplin','30 Tages-Quests'],['chinup','An der Stange','Erster Chin-up freigeschaltet'],['pullup','Klimmzug-Krieger','Echte Klimmzüge freigeschaltet'],['bonus','Nimmersatt','2 Runden an einem Tag']];
 
 let S=null;
-const fresh=()=>({v:1,updated:0,p:{name:'',days:3,table:true},lv:{},tg:{},st:{},xp:0,wo:[],ball:[],q:{},tests:[],arc:1,bossAt:0,ach:[],tot:{},body:[]});
+const fresh=()=>({v:1,updated:0,p:{name:'',days:3,table:true,bar:false},lv:{},tg:{},st:{},xp:0,wo:[],ball:[],q:{},tests:[],arc:1,bossAt:0,ach:[],tot:{},body:[]});
 
 /* Speicher: Konto + lokal */
 const KEY='kaizen_dojo_v1';let tmo=0;
@@ -286,17 +301,16 @@ const weekCount=m=>S.wo.filter(w=>monday(w.date)===m).length;
 function weekStreak(){let m=monday(td());if(weekCount(m)<S.p.days)m=dAdd(m,-7);let n=0;while(weekCount(m)>=S.p.days&&n<520){n++;m=dAdd(m,-7)}return n}
 function gainXP(n){const b=lvlInfo(S.xp).l;S.xp+=n;const a=lvlInfo(S.xp).l;if(a>b){const r=beltOf(a),rb=beltOf(b);sysMsg('Level up',`Level ${a}`,r[1]!==rb[1]?`Rang-Aufstieg: ${r[1]}-Rang · ${r[2]}. Deine Grenzen haben sich verschoben.`:'Alle Werte steigen. Das System erkennt deinen Fortschritt an.')}}
 function award(id){if(S.ach.includes(id))return;S.ach.push(id);const a=ACH.find(x=>x[0]===id);if(a)sysMsg('Titel erhalten',a[1],a[2]+' · +50 XP');S.xp+=50}
-function checkAch(){const n=S.wo.length;if(n>=1)award('first');if(n>=5)award('w5');if(n>=25)award('w25');if(n>=60)award('w60');if(flame()>=7)award('flame7');if(weekStreak()>=4)award('week4');if((S.lv.push||0)>=3)award('realpush');if((S.lv.hinge||0)>=4)award('nordic');if((S.tot.push||0)>=500)award('push500');if(S.ball.length>=5)award('ball5');if(Object.values(S.q).reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0)>=30)award('q30')}
+function checkAch(){const n=S.wo.length;if(n>=1)award('first');if(n>=5)award('w5');if(n>=25)award('w25');if(n>=60)award('w60');if(flame()>=7)award('flame7');if(weekStreak()>=4)award('week4');if((S.lv.push||0)>=3)award('realpush');if((S.lv.hinge||0)>=4)award('nordic');if((S.tot.push||0)>=500)award('push500');if(S.ball.length>=5)award('ball5');if((S.lv.chin||0)>=3)award('chinup');if((S.lv.chin||0)>=4)award('pullup');if(S.wo.filter(w=>w.date===td()).length>=2)award('bonus');if(Object.values(S.q).reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0)>=30)award('q30')}
 function nextMission(){
  if(!S.tests.length)return{kind:'test'};
  const n=S.wo.length;if(n>0&&n%(4*S.p.days)===0&&S.bossAt!==n)return{kind:'boss'};
- if(S.wo.some(w=>w.date===td()))return{kind:'done'};
  const last=S.wo[S.wo.length-1];const ball=S.ball.includes(td())||S.ball.includes(dAdd(td(),-1));
  let type=last&&last.type==='A'?'B':'A',note='';
  if(ball&&type==='B'){type='A';note='Deine Beine hatten gerade Fußball – heute ist der Oberkörper dran.'}
- return{kind:'train',type,note,rest:last&&last.date===dAdd(td(),-1)&&S.p.days<=3};
+ return{kind:'train',type,note,extra:S.wo.filter(w=>w.date===td()).length};
 }
-function build(type){const a=S.arc;const p=type==='A'?['push','pull','core']:['squat','hinge','add'];if(type==='B'&&a>=3)p.push('core');if(a>=2)p.push('cond');
+function build(type){const a=S.arc;const p=type==='A'?(S.p.bar?['chin','push','dips','hang']:['push','pull','core']):['squat','hinge','add'];if(type==='B'&&a>=3)p.push('core');if(a>=2)p.push('cond');
  return p.map(x=>({pat:x,sets:x==='cond'?(a>=3?3:2):(a===1?2:3),rest:x==='cond'?45:(a===1?60:a===2?75:90),done:[]}))}
 function progress(pat,res){const e=cur(pat);let t=S.tg[pat]||e.lo;const s=step(e);
  if(Math.min(...res)>=t){S.st[pat]=0;t+=s;if(t>e.hi){if((S.lv[pat]||0)<e.max){S.lv[pat]=(S.lv[pat]||0)+1;const ne=cur(pat);t=ne.lo;award('tech');sysMsg('Neue Fähigkeit',ne.n,'Freigeschaltet. Die vorige Stufe ist gemeistert.')}else t=e.hi}}
@@ -315,7 +329,7 @@ function showSys(){const m=sysQ[0];const el=document.getElementById('sys');if(!m
  el.querySelector('#sysok').onclick=()=>{sysQ.shift();showSys()}}
 
 /* Ansichten */
-let tab='home';
+let tab='home',pick=null;
 const app=document.getElementById('app'),nav=document.getElementById('nav'),view=document.getElementById('view');
 function render(){
  if(!S)return;
@@ -323,7 +337,7 @@ function render(){
  nav.hidden=false;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
  app.innerHTML=tab==='home'?homeHTML():tab==='prog'?progHTML():meHTML();bind();window.scrollTo(0,0);
 }
-const statsOf=()=>{const L=k=>S.lv[k]||0;return{STR:10+3*(L('push')+L('pull'))+Math.floor((S.tot.push||0)/100),AGI:10+3*(L('squat')+L('cond')+L('add'))+S.ball.length,VIT:10+3*(L('core')+L('hinge'))+S.wo.length}};
+const statsOf=()=>{const L=k=>S.lv[k]||0;return{STR:10+3*(L('push')+L('pull')+L('chin')+L('dips'))+Math.floor((S.tot.push||0)/100),AGI:10+3*(L('squat')+L('cond')+L('add'))+S.ball.length,VIT:10+3*(L('core')+L('hinge')+L('hang'))+S.wo.length}};
 function heroHTML(title,sub){const li=lvlInfo(S.xp),b=beltOf(li.l),fl=flame(),wc=weekCount(monday(td())),st=statsOf();const ttl=S.ach.length?ACH.find(x=>x[0]===S.ach[S.ach.length-1])[1]:'Keiner';
  return`<div class="hero"><div class="card status"><div class="hd"><span class="sys-t">[ Status ]</span><span class="pill">Woche ${wc}/${S.p.days}</span></div>
  <div class="hrow"><div class="lvbox"><small>LEVEL</small><b>${li.l}</b></div><div><div class="lbl">${sub}</div><h1>${title}</h1><div class="rk"><i>${b[1]}</i>${b[2]} · Titel: ${E(ttl)}</div></div></div>
@@ -334,11 +348,11 @@ function homeHTML(){
  const nm=S.p.name?E(S.p.name):'Krieger';let mis='';
  if(m.kind==='boss')mis=`<div class="card mis"><div class="top">${ph('pushups')}<div class="ov"><span class="sys-t">[ Notfall-Quest ]</span><h2>Rang-Prüfung</h2></div></div><div class="bd"><p style="margin:0 0 16px">Vier Wochen Training. Gleiche Tests wie am Anfang – jetzt siehst du, wie weit du gekommen bist.</p><button class="btn" data-act="boss">Prüfung annehmen</button></div></div>`;
  else if(m.kind==='done')mis=`<div class="card mis"><div class="top">${ph('childs-pose')}<div class="ov"><div class="lbl">Heute erledigt</div><h2>Erholung</h2></div></div><div class="bd"><p class="mute" style="margin:0">Regeneration gehört zum Training. Erledige noch die tägliche Quest, um deine Serie zu halten.</p></div></div>`;
- else{const its=build(m.type),first=cur(its[0].pat);
-  mis=`<div class="card mis"><div class="top">${ph(first.img)}<div class="ov"><div class="lbl">Arc ${S.arc} · ${ARC[Math.min(S.arc,4)]} · Woche ${Math.floor(S.wo.length/S.p.days)+1}</div><h2>${m.type==='A'?'Oberkörper & Rumpf':'Beine & Athletik'}</h2></div></div>
+ else{if(pick)m.type=pick;const its=build(m.type),first=cur(its[0].pat);
+  mis=`<div class="card mis"><div class="top">${ph(first.img)}<div class="ov"><div class="lbl">${m.extra?`Bonus-Runde · heute schon ${m.extra}× trainiert`:`Arc ${S.arc} · ${ARC[Math.min(S.arc,4)]} · Woche ${Math.floor(S.wo.length/S.p.days)+1}`}</div><h2>${m.type==='A'?'Oberkörper & Rumpf':'Beine & Athletik'}</h2></div></div>
   <div class="bd">${m.note?`<p style="margin:0 0 12px;font-weight:600">${m.note}</p>`:''}<div class="row" style="margin-bottom:12px"><span class="lbl">${its.length} Übungen · ca. ${its.length*6+8} Min</span><span class="lbl">+${its.reduce((a,i)=>a+i.sets*15,0)+100} XP</span></div>
   <div class="exs">${its.map(i=>{const e=cur(i.pat),t=S.tg[i.pat]||e.lo;return`<div class="ex">${ph(e.img)}<b>${E(e.n)}</b><span>${i.sets} × ${t}${unit(e)}${e.side?' je S.':''}</span></div>`}).join('')}</div>
-  ${m.rest?`<p class="mute" style="margin:0 0 12px;font-size:15px">Gestern war Training. Heute reichen auch die Quests – oder du ziehst durch.</p>`:''}<button class="btn" data-act="start" data-type="${m.type}">Quest annehmen</button></div></div>`}
+  <div class="seg" style="margin-bottom:12px"><button data-pick="A" aria-pressed="${m.type==='A'}">Oberkörper</button><button data-pick="B" aria-pressed="${m.type==='B'}">Beine</button></div><button class="btn" data-act="start" data-type="${m.type}">${m.extra?'Noch eine Runde':'Quest annehmen'}</button></div></div>`}
  const qs=todayQuests(),qd=S.q[d]||{},wk=monday(d);
  return heroHTML(nm,gr)+mis+`<div class="card"><div class="row" style="margin-bottom:12px"><span class="sys-t">[ Tägliche Quest ]</span><span class="lbl" id="cd"></span></div><div class="quests">
  ${qs.map(q=>`<button class="q ${qd[q[0]]?'on':''}" data-q="${q[0]}" data-x="${q[2]}"><span class="ck">${qd[q[0]]?'✓':''}</span><span class="t">${q[1]}</span><span class="x">+${q[2]}</span></button>`).join('')}
@@ -347,7 +361,7 @@ function homeHTML(){
  <div class="card"><span class="sys-t">[ System ]</span><p class="quote">${LINES[(S.wo.length+new Date().getDate())%LINES.length]}</p></div>`;
 }
 function progHTML(){
- const pats=['push','pull','squat','hinge','add','core','cond'],t0=S.tests[0],tl=S.tests[S.tests.length-1];
+ const pats=[...(S.p.bar?['chin','dips','hang']:[]),'push','pull','squat','hinge','add','core','cond'],t0=S.tests[0],tl=S.tests[S.tests.length-1];
  const cmp=(k,n,u)=>`<tr><td>${n}</td><td>${t0[k]}${u}</td><td><b>${tl[k]}${u}</b></td><td style="color:var(--coral);font-weight:800">${tl[k]-t0[k]>=0?'+':''}${tl[k]-t0[k]}</td></tr>`;
  const path=(l,mx)=>Array.from({length:mx+1},(_,i)=>(i?`<s class="${i<=l?'d':''}"></s>`:'')+`<b class="${i<l?'d':i===l?'c':''}"></b>`).join('');
  return heroHTML('Fortschritt','Dein Weg')+`<div class="card"><h3 class="h3">Techniken</h3><p class="mute" style="margin:4px 0 0;font-size:14px">Jeder Punkt ist eine Stufe. Erreichst du das obere Ziel in allen Sätzen, schaltest du die nächste frei.</p>
@@ -361,7 +375,8 @@ function meHTML(){const p=S.p;
  return heroHTML(S.p.name?E(S.p.name):'Profil','Einstellungen')+`<div class="card"><label class="lbl" for="nm">Name</label><input class="inp" id="nm" value="${E(p.name)}" placeholder="Dein Name" style="margin:6px 0 16px">
  <div class="lbl" style="margin-bottom:6px">Trainings pro Woche</div><div class="seg" style="margin-bottom:16px">${[2,3,4].map(n=>`<button data-days="${n}" aria-pressed="${p.days===n}">${n}×</button>`).join('')}</div>
  <div class="lbl" style="margin-bottom:6px">Ziehen-Übungen an</div><div class="seg"><button data-table="1" aria-pressed="${p.table}">Stabilem Tisch</button><button data-table="0" aria-pressed="${!p.table}">Türrahmen</button></div>
- <p class="mute" style="font-size:14px;margin:12px 0 0">Mit Fußball am Vortag legt die App automatisch Oberkörper statt Beine.</p></div>
+ <div class="lbl" style="margin:16px 0 6px">Klimmzugstange / Türreck</div><div class="seg"><button data-bar="1" aria-pressed="${!!p.bar}">Hab ich</button><button data-bar="0" aria-pressed="${!p.bar}">Nein</button></div>${p.bar?'<button class="btn sm ghost" style="margin-top:10px" data-act="bartest">Klimmzug-Einstufung neu machen</button>':''}
+ <p class="mute" style="font-size:14px;margin:12px 0 0">Mit Stange trainiert der Oberkörper-Tag Klimmzüge, Dips und Beinheben. Nach Fußball am Vortag schlägt die App Oberkörper vor – du kannst aber immer frei wählen.</p></div>
  <div class="card"><h3 class="h3" style="margin-bottom:6px">Gewichte?</h3><p style="margin:0">Erst ab der Rucksack-Stufe bei den Beinen: Rucksack mit Wasserflaschen (1 L = 1 kg) oder Büchern.</p></div>
  ${notifHTML()}
  <div class="card"><h3 class="h3" style="margin-bottom:6px">Sicherung</h3><p class="mute" style="font-size:14px;margin:0 0 12px">Dein Fortschritt liegt auf diesem iPhone. Sicher ihn ab und zu als Text, z. B. in Notizen:</p><div class="grid2"><button class="btn sm ghost" data-act="copy">Kopieren</button><button class="btn sm ghost" data-act="imp">Einfügen</button></div><textarea class="inp" id="impt" placeholder="Gesicherten Text einfügen" style="margin-top:10px" hidden></textarea><p id="msg" class="lbl" style="margin:8px 0 0"></p></div>
@@ -377,6 +392,7 @@ function notifHTML(){const n=notif(),on=n.on;
  <button class="q ${n.warn?'on':''}" data-nw style="margin-bottom:14px"><span class="ck">${n.warn?'✓':''}</span><span class="t" style="text-decoration:none;color:var(--ink)">Warnung um 20 Uhr, wenn die Serie in Gefahr ist</span></button>
  ${on?`<div class="grid2"><button class="btn sm" data-act="ntest">Test senden</button><button class="btn sm ghost" data-act="noff">Ausschalten</button></div>`:`<button class="btn" data-act="non">Benachrichtigungen aktivieren</button>`}<p id="nmsg" class="lbl" style="margin:8px 0 0"></p></div>`}
 function bind(){tick();
+ app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pick=b.dataset.pick;render()});
  app.querySelectorAll('[data-nd]').forEach(b=>b.onclick=()=>{const n=notif(),d=Number(b.dataset.nd);n.days=n.days.includes(d)?n.days.filter(x=>x!==d):[...n.days,d].sort();save();render()});
  const nh=app.querySelector('#nh');if(nh)nh.onchange=()=>{notif().hour=Number(nh.value);save()};
  const nw=app.querySelector('[data-nw]');if(nw)nw.onclick=()=>{const n=notif();n.warn=!n.warn;save();render()};
@@ -384,11 +400,12 @@ function bind(){tick();
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const d=td(),k=b.dataset.q,x=Number(b.dataset.x);S.q[d]=S.q[d]||{};const on=!S.q[d][k];S.q[d][k]=on;if(on)gainXP(x);else S.xp=Math.max(0,S.xp-x);checkAch();save();render()});
  app.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{S.p.days=Number(b.dataset.days);save();render()});
  app.querySelectorAll('[data-table]').forEach(b=>b.onclick=()=>{S.p.table=b.dataset.table==='1';save();render()});
+ app.querySelectorAll('[data-bar]').forEach(b=>b.onclick=()=>{S.p.bar=b.dataset.bar==='1';save();if(S.p.bar&&S.lv.chin===undefined)return openBarTest();render()});
  const nm=app.querySelector('#nm');if(nm)nm.onchange=()=>{S.p.name=nm.value.trim().slice(0,30);save()};
  const sp=app.querySelector('#spark');if(sp){const draw=()=>{const W=sp.clientWidth,H=sp.clientHeight,v=S.body.map(b=>Number(b.kg)),mn=Math.min(...v)-.5,mx=Math.max(...v)+.5;const pts=v.map((y,i)=>[v.length<2?W/2:10+i*(W-20)/(v.length-1),10+(H-20)*(1-(y-mn)/(mx-mn))]);sp.innerHTML=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--card)" stroke="var(--coral)" stroke-width="2.5"/>`).join('')};draw();const ro=new ResizeObserver(draw);ro.observe(sp)}
 }
 function act(a,b){
- if(a==='start')return openWorkout(b.dataset.type);
+ if(a==='start'){pick=null;return openWorkout(b.dataset.type)}
  if(a==='boss')return openTest(true);
  if(a==='ball'){if(S.ball.includes(td())){S.ball=S.ball.filter(x=>x!==td());S.xp=Math.max(0,S.xp-60)}else{S.ball.push(td());gainXP(60)}checkAch();save();return render()}
  if(a==='body'){const kg=parseFloat((app.querySelector('#bkg').value||'').replace(',','.')),cm=parseFloat((app.querySelector('#bcm').value||'').replace(',','.'));if(!(kg>30&&kg<300))return;S.body.push({date:td(),kg:Math.round(kg*10)/10,cm:cm>40&&cm<200?cm:null});gainXP(20);save();return render()}
@@ -399,6 +416,7 @@ function act(a,b){
  if(a==='non'){b.disabled=true;b.textContent='Verbinde …';enablePush().then(()=>{render();sysMsg('Verbindung hergestellt','Benachrichtigungen aktiv','Das System meldet sich an deinen Quest-Tagen. Tippe auf „Test senden“, um es auszuprobieren.')}).catch(e=>{b.disabled=false;b.textContent='Benachrichtigungen aktivieren';nmsg(e.message||String(e))});return}
  if(a==='noff'){disablePush().then(render);return}
  if(a==='ntest'){nmsg('Sende …');testPush().then(()=>nmsg('Gesendet – kommt in wenigen Sekunden.')).catch(e=>nmsg(e.message));return}
+ if(a==='bartest')return openBarTest();
  if(a==='retest')return openTest(false,true);
  if(a==='reset'){if(b.dataset.sure){S=fresh();save();tab='home';return render()}b.dataset.sure=1;b.textContent='Wirklich alles löschen? Nochmal tippen';b.style.background='var(--coral)';b.style.color='#fff'}
 }
@@ -417,6 +435,7 @@ function openTest(boss,redo){
    <label class="lbl" for="tn">Wie heißt du?</label><input class="inp" id="tn" placeholder="Dein Name" value="${E(S.p.name)}" style="margin:6px 0 16px">
    <div class="lbl" style="margin-bottom:6px">Wie oft pro Woche trainieren?</div><div class="seg">${[2,3,4].map(n=>`<button data-days="${n}" aria-pressed="${S.p.days===n}">${n}×</button>`).join('')}</div><p class="mute" style="font-size:14px;margin:6px 0 16px">Tipp: 3× – Fußball kommt ja noch dazu.</p>
    <div class="lbl" style="margin-bottom:6px">Stabiler Esstisch zum Drunterlegen?</div><div class="seg" style="margin-bottom:20px"><button data-table="1" aria-pressed="${S.p.table}">Ja</button><button data-table="0" aria-pressed="${!S.p.table}">Nein, Türrahmen</button></div>
+   <div class="lbl" style="margin-bottom:6px">Klimmzugstange / Türreck vorhanden?</div><div class="seg" style="margin-bottom:20px"><button data-bar="1" aria-pressed="${!!S.p.bar}">Ja</button><button data-bar="0" aria-pressed="${!S.p.bar}">Nein</button></div>
    <button class="btn" data-next>Zum Test</button></div></div>`;
   if(s==='push')h=counter('push','Max. Liegestütz','Saubere Liegestütz am Stück, Brust fast am Boden, Körper gerade. Stopp, wenn die Form bricht.');
   if(s==='knee')h=counter('knee','Max. Knie-Liegestütz','Kurz durchatmen, dann Knie-Liegestütz am Stück.');
@@ -427,6 +446,7 @@ function openTest(boss,redo){
   const keepName=()=>{const n=v.querySelector('#tn');if(n)S.p.name=n.value.trim().slice(0,30)};
   v.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{keepName();S.p.days=Number(b.dataset.days);draw()});
   v.querySelectorAll('[data-table]').forEach(b=>b.onclick=()=>{keepName();S.p.table=b.dataset.table==='1';draw()});
+  v.querySelectorAll('[data-bar]').forEach(b=>b.onclick=()=>{keepName();S.p.bar=b.dataset.bar==='1';draw()});
   const cl=v.querySelector('[data-close]');if(cl)cl.onclick=()=>{clearInterval(tmr);view.innerHTML='';render()};
   const pb=v.querySelector('#pb');if(pb)pb.onclick=()=>{beep();if(tmr){clearInterval(tmr);tmr=null;draw()}else{t0=Date.now();r.plank=0;tmr=setInterval(()=>{r.plank=Math.floor((Date.now()-t0)/1000);const el=document.getElementById('pt'),pr=document.getElementById('pr');if(el)el.textContent=r.plank;if(pr){const C=2*Math.PI*45;pr.setAttribute('stroke-dasharray',`${C*Math.min(1,r.plank/120)} ${C}`)}},250);draw()}};
   const nx=v.querySelector('[data-next]');if(nx)nx.onclick=()=>{keepName();if(s==='push'&&r.push>=3)si++;si++;if(si>=steps.length)return finish();draw()};
@@ -434,9 +454,22 @@ function openTest(boss,redo){
  const finish=()=>{const rec={date:td(),push:r.push,knee:r.knee,squat:r.squat,plank:r.plank};
   if(boss){const p=S.tests[S.tests.length-1];S.tests.push(rec);S.bossAt=S.wo.length;S.arc++;award('boss1');gainXP(250);sysMsg('Rang-Prüfung bestanden',`Arc ${S.arc}: ${ARC[Math.min(S.arc,4)]}`,`Liegestütz ${p.push} → ${rec.push} · Kniebeugen ${p.squat} → ${rec.squat} · Plank ${p.plank} → ${rec.plank} Sek. Ab jetzt mehr Sätze und neue Finisher.`)}
   else{S.tests=redo?[...S.tests,rec]:[rec];levelsFromTest(rec);if(!redo)gainXP(100);sysMsg('Spieler registriert',`Rang ${beltOf(lvlInfo(S.xp).l)[1]} · ${beltOf(lvlInfo(S.xp).l)[2]}`,`Du beginnst mit ${cur('push').n}, ${cur('squat').n} und ${cur('core').n}. Ab jetzt steigert dich die App automatisch.`)}
-  save();view.innerHTML='';tab='home';render()};
+  save();view.innerHTML='';tab='home';if(!boss&&S.p.bar&&S.lv.chin===undefined)return openBarTest();render()};
  draw();
 }
+
+/* Klimmzug-Einstufung */
+function openBarTest(){const r={chin:0,dips:0};let s='chin';
+ const T={chin:['Max. Klimmzüge','Saubere Klimmzüge oder Chin-ups am Stück, unten ganz gestreckt. 0 ist völlig okay.','pullups'],dips:['Max. Dips','Echte Dips am Türreck (am Boden) oder zwischen zwei stabilen Stühlen. Kannst du keine, bleib bei 0.','dips-triceps']};
+ const draw=()=>{const t=T[s];view.innerHTML=`<div class="view"><div class="wk">${ph(t[2])}<div class="bar"><button class="x" data-close aria-label="Abbrechen"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i class="${s==='chin'?'c':'d'}"></i><i class="${s==='dips'?'c':''}"></i></div></div><div class="sheet"><span class="sys-t">[ Neue Ausrüstung erkannt ]</span><h2>${t[0]}</h2><p class="cue">${t[1]}</p><div class="ctr"><button data-d="-1" aria-label="weniger">−</button><div class="big">${r[s]}</div><button data-d="1" aria-label="mehr">+</button></div><button class="btn" data-next>${s==='chin'?'Weiter':'Einstufen'}</button></div></div></div>`;
+  const v=view.firstElementChild;
+  v.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{r[s]=Math.max(0,Math.min(50,r[s]+Number(b.dataset.d)));v.querySelector('.big').textContent=r[s]});
+  v.querySelector('[data-close]').onclick=()=>{if(S.lv.chin===undefined){S.p.bar=false;save()}view.innerHTML='';render()};
+  v.querySelector('[data-next]').onclick=()=>{if(s==='chin'){s='dips';return draw()}
+   const c=r.chin,d=r.dips;S.lv.chin=c>=10?5:c>=6?4:c>=3?3:c>=1?2:1;S.lv.dips=d>=10?4:d>=5?3:d>=1?2:0;if(S.lv.hang===undefined)S.lv.hang=0;
+   for(const k of ['chin','dips','hang']){S.tg[k]=cur(k).lo;S.st[k]=0}
+   sysMsg('Neue Fähigkeiten',`${cur('chin').n} · ${cur('dips').n}`,'Dein Oberkörper-Tag trainiert jetzt an der Stange: Klimmzüge, Dips und hängendes Beinheben.');checkAch();save();view.innerHTML='';render()}};
+ draw()}
 
 /* Training */
 function openWorkout(type){
