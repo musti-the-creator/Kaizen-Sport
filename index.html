@@ -325,7 +325,7 @@ function checkAch(){const n=S.wo.length;if(n>=1)award('first');if(n>=5)award('w5
 function nextMission(){
  if(!S.tests.length)return{kind:'test'};
  const n=trainN();if(n>0&&n%(4*S.p.days)===0&&S.bossAt!==n)return{kind:'boss'};
- const last=S.wo.filter(w=>w.type!=='P').pop();const ball=S.ball.includes(td())||S.ball.includes(dAdd(td(),-1));
+ const last=S.wo.filter(w=>w.type!=='P').pop();const ball=S.p.ballOn!==false&&(S.ball.includes(td())||S.ball.includes(dAdd(td(),-1)));
  let type=last&&last.type==='A'?'B':'A',note='';
  if(ball&&type==='B'){type='A';note='Deine Beine hatten gerade Fußball – heute ist der Oberkörper dran.'}
  return{kind:'train',type,note,extra:S.wo.filter(w=>w.date===td()).length};
@@ -391,7 +391,7 @@ function homeHTML(){
  const rd=raid();const raidC=`<div class="card"><div class="row"><span class="sys-t">[ Wöchentlicher Raid ]</span><span class="lbl">${rd.done?'Erfüllt':'endet So 23:59'}</span></div><h3 class="h3" style="margin:8px 0 2px">${rd.name}</h3><p class="mute" style="margin:0 0 10px;font-size:14px">${rd.goal} ${rd.desc} · Belohnung +300 EXP, +2 Statpunkte</p><div class="xpb" style="margin:0 0 4px"><i style="width:${(rd.v/rd.goal*100).toFixed(1)}%"></i></div><div class="row lbl"><span>${rd.v} / ${rd.goal}</span><span>${Math.round(rd.v/rd.goal*100)}%</span></div></div>`;
  return heroHTML(nm,gr)+pen+mis+raidC+`<div class="card"><div class="row" style="margin-bottom:12px"><span class="sys-t">[ Tägliche Quest ]</span><span class="lbl" id="cd"></span></div><div class="quests">
  ${qs.map(q=>`<button class="q ${qd[q[0]]?'on':''}" data-q="${q[0]}" data-x="${q[2]}"><span class="ck">${qd[q[0]]?'✓':''}</span><span class="t">${q[1]}</span><span class="x">+${q[2]}</span></button>`).join('')}
- <button class="q ${S.ball.includes(d)?'on':''}" data-act="ball"><span class="ck">${S.ball.includes(d)?'✓':''}</span><span class="t">Heute Fußball gespielt</span><span class="x">+60</span></button></div>${qDone(d)<2&&!S.wo.some(w=>w.date===d)?'<p class="warn">Warnung: Ohne 2 erledigte Aufgaben oder Training bis Mitternacht endet deine Serie.</p>':''}</div>
+ ${S.p.ballOn===false?"":`<button class="q ${S.ball.includes(d)?'on':''}" data-act="ball"><span class="ck">${S.ball.includes(d)?'✓':''}</span><span class="t">Heute Fußball gespielt</span><span class="x">+60</span></button>`}</div>${qDone(d)<2&&!S.wo.some(w=>w.date===d)?'<p class="warn">Warnung: Ohne 2 erledigte Aufgaben oder Training bis Mitternacht endet deine Serie.</p>':''}</div>
  <div class="card"><div class="row"><h3 class="h3">Diese Woche</h3><span class="lbl">Serie: ${weekStreak()} ${weekStreak()===1?'Woche':'Wochen'}</span></div><div class="week">${['Mo','Di','Mi','Do','Fr','Sa','So'].map((n,i)=>{const x=dAdd(wk,i),w=S.wo.some(o=>o.date===x),b=S.ball.includes(x);return`<div>${n}<i class="${w?'w':b?'f':''} ${x===d?'t':''}">${w?'✓':b?'⚽':''}</i></div>`}).join('')}</div></div>
  <div class="card"><span class="sys-t">[ System ]</span><p class="quote">${LINES[(S.wo.length+new Date().getDate())%LINES.length]}</p></div>`;
 }
@@ -416,6 +416,7 @@ function meHTML(){const p=S.p;
  return heroHTML(S.p.name?E(S.p.name):'Profil','Einstellungen')+`<div class="card"><label class="lbl" for="nm">Name</label><input class="inp" id="nm" value="${E(p.name)}" placeholder="Dein Name" style="margin:6px 0 16px">
  <div class="lbl" style="margin-bottom:6px">Trainings pro Woche</div><div class="seg" style="margin-bottom:16px">${[2,3,4].map(n=>`<button data-days="${n}" aria-pressed="${p.days===n}">${n}×</button>`).join('')}</div>
  <div class="lbl" style="margin-bottom:6px">Ziehen-Übungen an</div><div class="seg"><button data-table="1" aria-pressed="${p.table}">Stabilem Tisch</button><button data-table="0" aria-pressed="${!p.table}">Türrahmen</button></div>
+ <div class="lbl" style="margin:16px 0 6px">Fußball (Verein, Halle)</div><div class="seg"><button data-ballon="1" aria-pressed="${p.ballOn!==false}">Aktiv</button><button data-ballon="0" aria-pressed="${p.ballOn===false}">Pause</button></div>
  <div class="lbl" style="margin:16px 0 6px">Klimmzugstange / Türreck</div><div class="seg"><button data-bar="1" aria-pressed="${!!p.bar}">Hab ich</button><button data-bar="0" aria-pressed="${!p.bar}">Nein</button></div>${p.bar?'<button class="btn sm ghost" style="margin-top:10px" data-act="bartest">Klimmzug-Einstufung neu machen</button>':''}
  <p class="mute" style="font-size:14px;margin:12px 0 0">Mit Stange trainiert der Oberkörper-Tag Klimmzüge, Dips und Beinheben. Nach Fußball am Vortag schlägt die App Oberkörper vor – du kannst aber immer frei wählen.</p></div>
  <div class="card"><h3 class="h3" style="margin-bottom:6px">Gewichte?</h3><p style="margin:0">Erst ab der Rucksack-Stufe bei den Beinen: Rucksack mit Wasserflaschen (1 L = 1 kg) oder Büchern.</p></div>
@@ -433,6 +434,7 @@ function notifHTML(){const n=notif(),on=n.on;
  <button class="q ${n.warn?'on':''}" data-nw style="margin-bottom:14px"><span class="ck">${n.warn?'✓':''}</span><span class="t" style="text-decoration:none;color:var(--ink)">Warnung um 20 Uhr, wenn die Serie in Gefahr ist</span></button>
  ${on?`<div class="grid2"><button class="btn sm" data-act="ntest">Test senden</button><button class="btn sm ghost" data-act="noff">Ausschalten</button></div>`:`<button class="btn" data-act="non">Benachrichtigungen aktivieren</button>`}<p id="nmsg" class="lbl" style="margin:8px 0 0"></p></div>`}
 function bind(){tick();
+ app.querySelectorAll('[data-ballon]').forEach(b=>b.onclick=()=>{S.p.ballOn=b.dataset.ballon==='1';save();render()});
  app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{if(!(S.sp>0))return;S.alloc=S.alloc||{STR:0,AGI:0,VIT:0};S.alloc[b.dataset.sp]=(S.alloc[b.dataset.sp]||0)+1;S.sp--;chime(1);save();render()});
  app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pick=b.dataset.pick;render()});
  app.querySelectorAll('[data-nd]').forEach(b=>b.onclick=()=>{const n=notif(),d=Number(b.dataset.nd);n.days=n.days.includes(d)?n.days.filter(x=>x!==d):[...n.days,d].sort();save();render()});
