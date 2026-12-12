@@ -104,6 +104,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .vbar i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#1f7cf0,#4fc0ff);box-shadow:0 0 8px rgba(56,182,255,.6)}
 .vbar b{text-align:right;font-family:"Chakra Petch",sans-serif}
 .prl{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.fch{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 4px;padding:0 20px 4px;scrollbar-width:none}.fch::-webkit-scrollbar{display:none}
+.fch button{flex:none;min-height:40px;padding:0 14px;border-radius:10px;font-weight:800;font-size:14px;background:rgba(56,182,255,.08);border:1px solid var(--line);color:#bcd2ee}
+.fch button[aria-pressed=true]{background:linear-gradient(180deg,#4fc0ff,#1f7cf0);color:#fff;border-color:#8fd4ff}
+.lvsw{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 0}.lvsw button{width:44px;height:40px;border-radius:10px;background:rgba(56,182,255,.12);box-shadow:inset 0 0 0 1.5px rgba(120,200,255,.6);font-size:20px;font-weight:800}.lvsw button:disabled{opacity:.3}
+.logl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.logl button{width:36px;height:36px;border-radius:8px;color:var(--warn);font-size:18px}
 .prl b{font-family:"Chakra Petch",sans-serif;color:var(--sand);white-space:nowrap}
 @keyframes sys{0%{transform:scaleY(.04);opacity:0}40%{transform:scaleY(.04);opacity:1}100%{transform:none}}
 </style>
@@ -316,8 +321,9 @@ const todayQuests=()=>{let h=0;for(const c of td())h=(h*31+c.charCodeAt(0))>>>0;
 const qDone=d=>Object.values(S.q[d]||{}).filter(Boolean).length;
 const active=d=>S.wo.some(w=>w.date===d)||S.ball.includes(d)||qDone(d)>=2;
 function flame(){let d=td();if(!active(d))d=dAdd(d,-1);let n=0;while(active(d)){n++;d=dAdd(d,-1)}return n}
-const weekCount=m=>S.wo.filter(w=>w.type!=='P'&&monday(w.date)===m).length;
-const trainN=()=>S.wo.filter(w=>w.type!=='P').length;
+const isMain=w=>w.type==='A'||w.type==='B';
+const weekCount=m=>S.wo.filter(w=>isMain(w)&&monday(w.date)===m).length;
+const trainN=()=>S.wo.filter(isMain).length;
 function weekStreak(){let m=monday(td());if(weekCount(m)<S.p.days)m=dAdd(m,-7);let n=0;while(weekCount(m)>=S.p.days&&n<520){n++;m=dAdd(m,-7)}return n}
 function gainXP(n){const b=lvlInfo(S.xp).l;S.xp+=n;const a=lvlInfo(S.xp).l;if(a>b){S.sp=(S.sp||0)+3*(a-b);const r=beltOf(a),rb=beltOf(b);sysMsg('Level up',`LEVEL UP!`,(r[1]!==rb[1]?`Level ${a} · Rang-Aufstieg: ${r[1]}-Rang · ${r[2]}.`:`Level ${a} erreicht. Alle Werte steigen.`)+` +${3*(a-b)} Statpunkte verfügbar.`)}}
 function award(id){if(S.ach.includes(id))return;S.ach.push(id);const a=ACH.find(x=>x[0]===id);if(a)sysMsg('Titel erhalten',a[1],a[2]+' · +50 XP');S.xp+=50}
@@ -325,7 +331,7 @@ function checkAch(){const n=S.wo.length;if(n>=1)award('first');if(n>=5)award('w5
 function nextMission(){
  if(!S.tests.length)return{kind:'test'};
  const n=trainN();if(n>0&&n%(4*S.p.days)===0&&S.bossAt!==n)return{kind:'boss'};
- const last=S.wo.filter(w=>w.type!=='P').pop();const ball=S.p.ballOn!==false&&(S.ball.includes(td())||S.ball.includes(dAdd(td(),-1)));
+ const last=S.wo.filter(isMain).pop();const ball=S.p.ballOn!==false&&(S.ball.includes(td())||S.ball.includes(dAdd(td(),-1)));
  let type=last&&last.type==='A'?'B':'A',note='';
  if(ball&&type==='B'){type='A';note='Deine Beine hatten gerade Fußball – heute ist der Oberkörper dran.'}
  return{kind:'train',type,note,extra:S.wo.filter(w=>w.date===td()).length};
@@ -345,8 +351,8 @@ async function wake(on){try{if(on&&navigator.wakeLock)wl=await navigator.wakeLoc
 const NAMES={};for(const k in LIB)for(const x of LIB[k])NAMES[x[0]]=x[1];
 const RAIDS=[['Drück-Raid','Wiederholungen Drücken & Dips',['push','dips'],'reps',150],['Bein-Raid','Wiederholungen Beine & Hüfte',['squat','hinge'],'reps',200],['Zieh-Raid','Sätze Ziehen (Klimmzug/Rudern)',['chin','pull'],'sets',14],['Rumpf-Raid','Sätze Rumpf & Leiste',['core','hang','add'],'sets',14],['Ausdauer-Raid','Trainings-Einheiten diese Woche',null,'sess',0]];
 function raid(){const wk=monday(td());let h=7;for(const c of wk)h=(h*31+c.charCodeAt(0))>>>0;const r=RAIDS[h%RAIDS.length];let goal=r[3]==='sess'?S.p.days+1:Math.round(r[4]*(1+.25*(Math.min(S.arc,4)-1)));
- const ws=S.wo.filter(w=>w.type!=='P'&&monday(w.date)===wk);let v=0;
- if(r[3]==='sess')v=ws.length;else for(const w of ws)for(const s of w.sets){if(r[2].includes(s.p))v+=r[3]==='reps'?s.r.reduce((a,b)=>a+b,0):s.r.length}
+ const ws=S.wo.filter(w=>monday(w.date)===wk);let v=0;
+ if(r[3]==='sess')v=ws.filter(isMain).length;else for(const w of ws)for(const s of w.sets){if(r[2].includes(s.p))v+=r[3]==='reps'?s.r.reduce((a,b)=>a+b,0):s.r.length}
  return{id:wk,name:r[0],desc:r[1],goal,v:Math.min(v,goal),done:v>=goal}}
 function checkRaid(){const r=raid();if(r.done&&!S.raids[r.id]){S.raids[r.id]=1;S.sp=(S.sp||0)+2;gainXP(300);sysMsg('Raid abgeschlossen',r.name,'Wöchentlicher Raid erfüllt. Belohnung: +300 EXP · +2 Statpunkte.');save()}}
 function checkPenalty(){if(!S.tests.length||!S.wo.length)return;const t=td(),y=dAdd(t,-1);
@@ -389,14 +395,15 @@ function homeHTML(){
  const qs=todayQuests(),qd=S.q[d]||{},wk=monday(d);
  const pen=S.pen&&!S.pen.done?`<div class="card pen"><span class="sys-t" style="color:var(--warn)">[ Strafquest ]</span><h2 style="font-size:24px;margin:8px 0 6px">Überlebens-Runde</h2><p style="margin:0 0 6px">Gestern wurde die tägliche Quest nicht erfüllt. Abschließen bis Mitternacht – sonst <b style="color:var(--warn)">−150 EXP</b>.</p><p class="lbl" style="margin:0 0 14px">2 × Beine · Drücken · Rumpf · 30 Sek Pause · ca. 10 Min</p><button class="btn red" data-act="start" data-type="P">Strafquest annehmen</button></div>`:'';
  const rd=raid();const raidC=`<div class="card"><div class="row"><span class="sys-t">[ Wöchentlicher Raid ]</span><span class="lbl">${rd.done?'Erfüllt':'endet So 23:59'}</span></div><h3 class="h3" style="margin:8px 0 2px">${rd.name}</h3><p class="mute" style="margin:0 0 10px;font-size:14px">${rd.goal} ${rd.desc} · Belohnung +300 EXP, +2 Statpunkte</p><div class="xpb" style="margin:0 0 4px"><i style="width:${(rd.v/rd.goal*100).toFixed(1)}%"></i></div><div class="row lbl"><span>${rd.v} / ${rd.goal}</span><span>${Math.round(rd.v/rd.goal*100)}%</span></div></div>`;
- return heroHTML(nm,gr)+pen+mis+raidC+`<div class="card"><div class="row" style="margin-bottom:12px"><span class="sys-t">[ Tägliche Quest ]</span><span class="lbl" id="cd"></span></div><div class="quests">
+ const freeC=`<div class="card"><span class="sys-t">[ Spontan-Training ]</span><p class="mute" style="margin:8px 0 12px;font-size:15px">Zwischendurch Liegestütze, Dips oder Klimmzüge gemacht? Eintragen – zählt für EXP, Serie, Raid und Rekorde.</p><button class="btn ghost" data-act="free">+ Sätze eintragen</button></div>`;
+ return heroHTML(nm,gr)+pen+mis+freeC+raidC+`<div class="card"><div class="row" style="margin-bottom:12px"><span class="sys-t">[ Tägliche Quest ]</span><span class="lbl" id="cd"></span></div><div class="quests">
  ${qs.map(q=>`<button class="q ${qd[q[0]]?'on':''}" data-q="${q[0]}" data-x="${q[2]}"><span class="ck">${qd[q[0]]?'✓':''}</span><span class="t">${q[1]}</span><span class="x">+${q[2]}</span></button>`).join('')}
  ${S.p.ballOn===false?"":`<button class="q ${S.ball.includes(d)?'on':''}" data-act="ball"><span class="ck">${S.ball.includes(d)?'✓':''}</span><span class="t">Heute Fußball gespielt</span><span class="x">+60</span></button>`}</div>${qDone(d)<2&&!S.wo.some(w=>w.date===d)?'<p class="warn">Warnung: Ohne 2 erledigte Aufgaben oder Training bis Mitternacht endet deine Serie.</p>':''}</div>
  <div class="card"><div class="row"><h3 class="h3">Diese Woche</h3><span class="lbl">Serie: ${weekStreak()} ${weekStreak()===1?'Woche':'Wochen'}</span></div><div class="week">${['Mo','Di','Mi','Do','Fr','Sa','So'].map((n,i)=>{const x=dAdd(wk,i),w=S.wo.some(o=>o.date===x),b=S.ball.includes(x);return`<div>${n}<i class="${w?'w':b?'f':''} ${x===d?'t':''}">${w?'✓':b?'⚽':''}</i></div>`}).join('')}</div></div>
  <div class="card"><span class="sys-t">[ System ]</span><p class="quote">${LINES[(S.wo.length+new Date().getDate())%LINES.length]}</p></div>`;
 }
 function histHTML(){const wk=monday(td());const weeks=Array.from({length:8},(_,i)=>dAdd(wk,-7*(7-i)));const sets=weeks.map(m=>S.wo.filter(w=>monday(w.date)===m).reduce((a,w)=>a+w.sets.reduce((x,s)=>x+s.r.length,0),0));const mx=Math.max(1,...sets);
- const TN={A:'Oberkörper',B:'Beine',P:'Strafquest'};const last=S.wo.slice(-6).reverse();
+ const TN={A:'Oberkörper',B:'Beine',P:'Strafquest',F:'Spontan'};const last=S.wo.slice(-6).reverse();
  return`<div class="card"><span class="sys-t">[ Verlauf ]</span><div class="lbl" style="margin:8px 0 4px">Sätze pro Woche</div>${weeks.map((m,i)=>`<div class="vbar"><span class="lbl">${m.slice(8,10)}.${m.slice(5,7)}.</span><span><i style="width:${Math.max(2,sets[i]/mx*100)}%"></i></span><b>${sets[i]}</b></div>`).join('')}
  <div class="lbl" style="margin:14px 0 0">Letzte Einheiten</div>${last.length?last.map(w=>`<div class="prl"><span>${w.date.slice(8,10)}.${w.date.slice(5,7)}. · ${TN[w.type]||w.type}</span><span class="lbl" style="white-space:nowrap">${w.sets.reduce((x,s)=>x+s.r.length,0)} Sätze · +${w.xp} EXP</span></div>`).join(''):'<p class="mute" style="margin:6px 0 0">Noch keine Einheiten.</p>'}</div>`}
 function progHTML(){
@@ -450,6 +457,7 @@ function bind(){tick();
 }
 function act(a,b){
  if(a==='start'){pick=null;return openWorkout(b.dataset.type)}
+ if(a==='free')return openFree();
  if(a==='boss')return openTest(true);
  if(a==='ball'){if(S.ball.includes(td())){S.ball=S.ball.filter(x=>x!==td());S.xp=Math.max(0,S.xp-60)}else{S.ball.push(td());gainXP(60)}checkAch();save();return render()}
  if(a==='body'){const kg=parseFloat((app.querySelector('#bkg').value||'').replace(',','.')),cm=parseFloat((app.querySelector('#bcm').value||'').replace(',','.'));if(!(kg>30&&kg<300))return;S.body.push({date:td(),kg:Math.round(kg*10)/10,cm:cm>40&&cm<200?cm:null});gainXP(20);save();return render()}
@@ -501,6 +509,36 @@ function openTest(boss,redo){
   save();view.innerHTML='';tab='home';if(!boss&&S.p.bar&&S.lv.chin===undefined)return openBarTest();render()};
  draw();
 }
+
+/* Spontan-Training */
+function openFree(){const pats=['push',...(S.p.bar?['chin','dips','hang']:['pull']),'squat','core','hinge','cond'];
+ const F={pat:pats[0],lvl:{},sets:[],cnt:null,prs:[]};
+ const lv=p=>F.lvl[p]!==undefined?F.lvl[p]:(S.lv[p]||0);
+ const finish=()=>{if(!F.sets.length){view.innerHTML='';return render()}
+  const gx=F.sets.length*10;const by={};for(const s of F.sets){const k=s.p+'|'+s.n;(by[k]=by[k]||{p:s.p,n:s.n,r:[]}).r.push(s.v)}
+  S.wo.push({date:td(),type:'F',xp:gx,feel:2,sets:Object.values(by)});gainXP(gx);
+  sysMsg('Spontan-Training erfasst',`+${gx} EXP`,`${F.sets.length} ${F.sets.length===1?'Satz':'Sätze'} eingetragen. Das System registriert jede Wiederholung.`);
+  if(F.prs.length)sysMsg('Neuer Rekord',F.prs.length===1?F.prs[0][0]:`${F.prs.length} neue Bestwerte`,F.prs.map(p=>`${p[0]}: ${p[1]} → ${p[2]}${p[3]==='s'?' Sek':''}`).join(' · '));
+  checkAch();checkRaid();save();view.innerHTML='';render()};
+ const draw=()=>{const e=exOf(F.pat,lv(F.pat)),u=e.t==='s'?' Sek':' Wdh.';if(F.cnt===null)F.cnt=S.pr&&S.pr[e.n]?Math.max(1,Math.round(S.pr[e.n]*.7)):e.lo;
+  view.innerHTML=`<div class="view"><div class="wk">${ph(e.img)}<div class="bar"><button class="x" data-close aria-label="Fertig"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"></div><span class="xp">${F.sets.length} ${F.sets.length===1?'Satz':'Sätze'} · +${F.sets.length*10} EXP</span></div>
+  <div class="sheet"><span class="sys-t">[ Spontan-Training ]</span><h2>${E(e.n)}</h2>
+  <div class="fch">${pats.map(p=>`<button data-fp="${p}" aria-pressed="${p===F.pat}">${PN[p]}</button>`).join('')}</div>
+  <div class="lvsw"><button data-lv="-1" ${lv(F.pat)<=0?'disabled':''} aria-label="leichtere Variante">‹</button><span class="lbl">Stufe ${lv(F.pat)+1} von ${e.max+1}${S.pr&&S.pr[e.n]?` · Rekord ${S.pr[e.n]}${u}`:''}</span><button data-lv="1" ${lv(F.pat)>=e.max?'disabled':''} aria-label="schwerere Variante">›</button></div>
+  <div class="ctr"><button data-d="-1" aria-label="weniger">−</button><div><div class="big" id="cn">${F.cnt}</div><div class="lbl" style="text-align:center">${e.t==='s'?'Sekunden':'Wiederholungen'}${e.side?' je Seite':''}</div></div><button data-d="1" aria-label="mehr">+</button></div>
+  <button class="btn" id="add">Satz eintragen</button>
+  ${F.sets.length?`<div style="margin-top:16px">${F.sets.map((s,i)=>`<div class="logl"><span>${E(s.n)} · <b>${s.v}${s.t==='s'?' Sek':''}</b></span><button data-rm="${i}" aria-label="Satz entfernen">✕</button></div>`).join('')}</div><button class="btn ghost" id="fin" style="margin-top:12px">Speichern · +${F.sets.length*10} EXP</button>`:''}
+  </div></div></div>`;
+  const v=view.firstElementChild,stp=e.t==='s'?5:1;
+  v.querySelector('[data-close]').onclick=finish;
+  v.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{F.pat=b.dataset.fp;F.cnt=null;draw()});
+  v.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{F.lvl[F.pat]=Math.max(0,Math.min(e.max,lv(F.pat)+Number(b.dataset.lv)));F.cnt=null;draw()});
+  v.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{F.cnt=Math.max(0,F.cnt+stp*Number(b.dataset.d));v.querySelector('#cn').textContent=F.cnt});
+  v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{F.sets.splice(Number(b.dataset.rm),1);draw()});
+  v.querySelector('#add').onclick=()=>{if(F.cnt<=0)return;S.pr=S.pr||{};const pv=S.pr[e.n];if(F.cnt>(pv||0)){if(pv!==undefined)F.prs.push([e.n,pv,F.cnt,e.t]);S.pr[e.n]=F.cnt}
+   if((F.pat==='push')&&e.t==='r')S.tot.push=(S.tot.push||0)+F.cnt;F.sets.push({p:F.pat,n:e.n,v:F.cnt,t:e.t});chime(1);draw()};
+  const fin=v.querySelector('#fin');if(fin)fin.onclick=finish};
+ draw()}
 
 /* Klimmzug-Einstufung */
 function openBarTest(){const r={chin:0,dips:0};let s='chin';
