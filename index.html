@@ -262,6 +262,9 @@ const LIB={
   ['Klimmzug','r',4,10,0,'Obergriff, etwas breiter als schulterbreit. Kein Schwung, Kinn über die Stange.','pullups'],
   ['Klimmzug, 3 Sek runter','r',5,10,0,'Explosiv hoch, 3 Sek langsam ablassen.','pullups'],
   ['Archer-Klimmzug','r',3,6,1,'Zu einer Hand ziehen, der andere Arm bleibt fast gestreckt. Pro Seite.','side-to-side-chins']],
+ ngrip:[['Enger Klimmzug, negativ','r',3,6,0,'Hände ca. eine Handbreit auseinander (Ober-, Unter- oder Parallelgriff – wie deine Stange es erlaubt). Oben starten, 4 Sek absenken.','chin-up'],
+  ['Enger Klimmzug','r',3,8,0,'Hände eng, Ellbogen nah am Körper, Brust Richtung Stange. Viel Bizeps und Lat.','chin-up'],
+  ['Enger Klimmzug, 3 Sek runter','r',5,10,0,'Explosiv hoch, 3 Sek kontrolliert ablassen, unten ganz strecken.','chin-up']],
  dips:[['Stuhl-Dips, Knie gebeugt','r',8,15,0,'Hände hinten auf einen stabilen Stuhl, Füße am Boden. Ellbogen nach hinten beugen bis ca. 90°.','bench-dips'],
   ['Stuhl-Dips, Beine gestreckt','r',8,15,0,'Wie zuvor, Beine gestreckt – mehr Gewicht auf den Armen.','bench-dips'],
   ['Negative Dips','r',3,6,0,'Am Türreck (am Boden, falls dein Modell das kann) oder zwischen zwei stabilen Stühlen: oben starten, 4 Sek absenken.','dips-triceps'],
@@ -277,7 +280,7 @@ const LIB={
   ['Burpee','r',8,15,0,'Mit Liegestütz unten. Form vor Tempo.','mountain-climbers'],
   ['Squat Jumps','r',8,15,0,'Tief, explosiv hoch, weich landen. Antritt-Training.','freehand-jump-squat']]
 };
-const PN={chin:'Klimmzug',dips:'Dips',hang:'Core an der Stange',push:'Drücken',pull:'Ziehen',squat:'Beine',hinge:'Beinrückseite',add:'Leiste',core:'Rumpf',cond:'Kondition'};
+const PN={chin:'Klimmzug',ngrip:'Klimmzug eng',dips:'Dips',hang:'Core an der Stange',push:'Drücken',pull:'Ziehen',squat:'Beine',hinge:'Beinrückseite',add:'Leiste',core:'Rumpf',cond:'Kondition'};
 const ARC=['','Erwachen','Schmiede','Durchbruch','Meisterweg'];
 const BELTS=[[1,'E','Erwachter'],[5,'D','Jäger'],[10,'C','Krieger'],[16,'B','Elite'],[23,'A','Champion'],[32,'S','Monarch']];
 const QUESTS=[['steps','8.000 Schritte',20],['stand','3 Bewegungspausen im Büro',15],['hip','Hüftbeuger dehnen, je Seite 45 Sek',15],['protein','Protein in jeder Mahlzeit',15],['water','2,5 L Wasser',10],['sleep','7+ Stunden Schlaf',15],['sweets','Kein Süßes nach 20 Uhr',15],['tspine','2 Min Brustwirbel-Mobility am Schreibtisch',10]];
@@ -336,7 +339,7 @@ function nextMission(){
  if(ball&&type==='B'){type='A';note='Deine Beine hatten gerade Fußball – heute ist der Oberkörper dran.'}
  return{kind:'train',type,note,extra:S.wo.filter(w=>w.date===td()).length};
 }
-function build(type){const a=S.arc;if(type==='P')return['squat','push','core'].map(x=>({pat:x,sets:2,rest:30,done:[]}));const p=type==='A'?(S.p.bar?['chin','push','dips','hang']:['push','pull','core']):['squat','hinge','add'];if(type==='B'&&a>=3)p.push('core');if(a>=2)p.push('cond');
+function build(type){const a=S.arc;if(type==='P')return['squat','push','core'].map(x=>({pat:x,sets:2,rest:30,done:[]}));const p=type==='A'?(S.p.bar?[S.wo.filter(w=>w.type==='A').length%2&&S.lv.ngrip!==undefined?'ngrip':'chin','push','dips','hang']:['push','pull','core']):['squat','hinge','add'];if(type==='B'&&a>=3)p.push('core');if(a>=2)p.push('cond');
  return p.map(x=>({pat:x,sets:x==='cond'?(a>=3?3:2):(a===1?2:3),rest:x==='cond'?45:(a===1?60:a===2?75:90),done:[]}))}
 function progress(pat,res){const e=cur(pat);let t=S.tg[pat]||e.lo;const s=step(e);
  if(Math.min(...res)>=t){S.st[pat]=0;t+=s;if(t>e.hi){if((S.lv[pat]||0)<e.max){S.lv[pat]=(S.lv[pat]||0)+1;const ne=cur(pat);t=ne.lo;award('tech');sysMsg('Neue Fähigkeit',ne.n,'Freigeschaltet. Die vorige Stufe ist gemeistert.')}else t=e.hi}}
@@ -349,7 +352,7 @@ function beep(n=1){try{ac=ac||new (window.AudioContext||window.webkitAudioContex
 async function wake(on){try{if(on&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(wl){await wl.release();wl=null}}catch(e){}}
 
 const NAMES={};for(const k in LIB)for(const x of LIB[k])NAMES[x[0]]=x[1];
-const RAIDS=[['Drück-Raid','Wiederholungen Drücken & Dips',['push','dips'],'reps',150],['Bein-Raid','Wiederholungen Beine & Hüfte',['squat','hinge'],'reps',200],['Zieh-Raid','Sätze Ziehen (Klimmzug/Rudern)',['chin','pull'],'sets',14],['Rumpf-Raid','Sätze Rumpf & Leiste',['core','hang','add'],'sets',14],['Ausdauer-Raid','Trainings-Einheiten diese Woche',null,'sess',0]];
+const RAIDS=[['Drück-Raid','Wiederholungen Drücken & Dips',['push','dips'],'reps',150],['Bein-Raid','Wiederholungen Beine & Hüfte',['squat','hinge'],'reps',200],['Zieh-Raid','Sätze Ziehen (Klimmzug/Rudern)',['chin','ngrip','pull'],'sets',14],['Rumpf-Raid','Sätze Rumpf & Leiste',['core','hang','add'],'sets',14],['Ausdauer-Raid','Trainings-Einheiten diese Woche',null,'sess',0]];
 function raid(){const wk=monday(td());let h=7;for(const c of wk)h=(h*31+c.charCodeAt(0))>>>0;const r=RAIDS[h%RAIDS.length];let goal=r[3]==='sess'?S.p.days+1:Math.round(r[4]*(1+.25*(Math.min(S.arc,4)-1)));
  const ws=S.wo.filter(w=>monday(w.date)===wk);let v=0;
  if(r[3]==='sess')v=ws.filter(isMain).length;else for(const w of ws)for(const s of w.sets){if(r[2].includes(s.p))v+=r[3]==='reps'?s.r.reduce((a,b)=>a+b,0):s.r.length}
@@ -376,7 +379,7 @@ function render(){
  nav.hidden=false;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
  app.innerHTML=tab==='home'?homeHTML():tab==='prog'?progHTML():meHTML();bind();window.scrollTo(0,0);
 }
-const statsOf=()=>{const L=k=>S.lv[k]||0,A=S.alloc||{};return{STR:10+3*(L('push')+L('pull')+L('chin')+L('dips'))+Math.floor((S.tot.push||0)/100)+(A.STR||0),AGI:10+3*(L('squat')+L('cond')+L('add'))+S.ball.length+(A.AGI||0),VIT:10+3*(L('core')+L('hinge')+L('hang'))+S.wo.length+(A.VIT||0)}};
+const statsOf=()=>{const L=k=>S.lv[k]||0,A=S.alloc||{};return{STR:10+3*(L('push')+L('pull')+L('chin')+L('ngrip')+L('dips'))+Math.floor((S.tot.push||0)/100)+(A.STR||0),AGI:10+3*(L('squat')+L('cond')+L('add'))+S.ball.length+(A.AGI||0),VIT:10+3*(L('core')+L('hinge')+L('hang'))+S.wo.length+(A.VIT||0)}};
 function heroHTML(title,sub){const li=lvlInfo(S.xp),b=beltOf(li.l),fl=flame(),wc=weekCount(monday(td())),st=statsOf();const ttl=S.ach.length?ACH.find(x=>x[0]===S.ach[S.ach.length-1])[1]:'Keiner';
  return`<div class="hero"><div class="card status"><div class="hd"><span class="sys-t">[ Status ]</span><span class="pill">Woche ${wc}/${S.p.days}</span></div>
  <div class="hrow"><div class="lvbox"><small>LEVEL</small><b>${li.l}</b></div><div><div class="lbl">${sub}</div><h1>${title}</h1><div class="rk"><i>${b[1]}</i>${b[2]} · Titel: ${E(ttl)}</div></div></div>
@@ -407,7 +410,7 @@ function histHTML(){const wk=monday(td());const weeks=Array.from({length:8},(_,i
  return`<div class="card"><span class="sys-t">[ Verlauf ]</span><div class="lbl" style="margin:8px 0 4px">Sätze pro Woche</div>${weeks.map((m,i)=>`<div class="vbar"><span class="lbl">${m.slice(8,10)}.${m.slice(5,7)}.</span><span><i style="width:${Math.max(2,sets[i]/mx*100)}%"></i></span><b>${sets[i]}</b></div>`).join('')}
  <div class="lbl" style="margin:14px 0 0">Letzte Einheiten</div>${last.length?last.map(w=>`<div class="prl"><span>${w.date.slice(8,10)}.${w.date.slice(5,7)}. · ${TN[w.type]||w.type}</span><span class="lbl" style="white-space:nowrap">${w.sets.reduce((x,s)=>x+s.r.length,0)} Sätze · +${w.xp} EXP</span></div>`).join(''):'<p class="mute" style="margin:6px 0 0">Noch keine Einheiten.</p>'}</div>`}
 function progHTML(){
- const pats=[...(S.p.bar?['chin','dips','hang']:[]),'push','pull','squat','hinge','add','core','cond'],t0=S.tests[0],tl=S.tests[S.tests.length-1];
+ const pats=[...(S.p.bar?['chin','ngrip','dips','hang']:[]),'push','pull','squat','hinge','add','core','cond'],t0=S.tests[0],tl=S.tests[S.tests.length-1];
  const cmp=(k,n,u)=>`<tr><td>${n}</td><td>${t0[k]}${u}</td><td><b>${tl[k]}${u}</b></td><td style="color:var(--coral);font-weight:800">${tl[k]-t0[k]>=0?'+':''}${tl[k]-t0[k]}</td></tr>`;
  const path=(l,mx)=>Array.from({length:mx+1},(_,i)=>(i?`<s class="${i<=l?'d':''}"></s>`:'')+`<b class="${i<l?'d':i===l?'c':''}"></b>`).join('');
  return heroHTML('Fortschritt','Dein Weg')+`<div class="card"><h3 class="h3">Techniken</h3><p class="mute" style="margin:4px 0 0;font-size:14px">Jeder Punkt ist eine Stufe. Erreichst du das obere Ziel in allen Sätzen, schaltest du die nächste frei.</p>
@@ -511,7 +514,7 @@ function openTest(boss,redo){
 }
 
 /* Spontan-Training */
-function openFree(){const pats=['push',...(S.p.bar?['chin','dips','hang']:['pull']),'squat','core','hinge','cond'];
+function openFree(){const pats=['push',...(S.p.bar?['chin','ngrip','dips','hang']:['pull']),'squat','core','hinge','cond'];
  const F={pat:pats[0],lvl:{},sets:[],cnt:null,prs:[]};
  const lv=p=>F.lvl[p]!==undefined?F.lvl[p]:(S.lv[p]||0);
  const finish=()=>{if(!F.sets.length){view.innerHTML='';return render()}
@@ -549,7 +552,7 @@ function openBarTest(){const r={chin:0,dips:0};let s='chin';
   v.querySelector('[data-close]').onclick=()=>{if(S.lv.chin===undefined){S.p.bar=false;save()}view.innerHTML='';render()};
   v.querySelector('[data-next]').onclick=()=>{if(s==='chin'){s='dips';return draw()}
    const c=r.chin,d=r.dips;S.lv.chin=c>=10?5:c>=6?4:c>=3?3:c>=1?2:1;S.lv.dips=d>=10?4:d>=5?3:d>=1?2:0;if(S.lv.hang===undefined)S.lv.hang=0;
-   for(const k of ['chin','dips','hang']){S.tg[k]=cur(k).lo;S.st[k]=0}
+   S.lv.ngrip=S.lv.chin>=3?1:0;for(const k of ['chin','ngrip','dips','hang']){S.tg[k]=cur(k).lo;S.st[k]=0}
    sysMsg('Neue Fähigkeiten',`${cur('chin').n} · ${cur('dips').n}`,'Dein Oberkörper-Tag trainiert jetzt an der Stange: Klimmzüge, Dips und hängendes Beinheben.');checkAch();save();view.innerHTML='';render()}};
  draw()}
 
@@ -557,7 +560,7 @@ function openBarTest(){const r={chin:0,dips:0};let s='chin';
 function openWorkout(type){
  const W={type,items:build(type),i:-1,cnt:0,xp:0,prs:[]};wake(true);
  const itemEx=it=>it.lvl!==undefined?exOf(it.pat,it.lvl):cur(it.pat),itemT=it=>it.lvl!==undefined?itemEx(it).lo:(S.tg[it.pat]||cur(it.pat).lo);
- const ALT={push:['dips'],dips:['push'],chin:['pull'],pull:S.p.bar?['chin']:[],core:S.p.bar?['hang']:[],hang:['core'],add:['core']};
+ const ALT={push:['dips'],dips:['push'],chin:['ngrip','pull'],ngrip:['chin'],pull:S.p.bar?['chin']:[],core:S.p.bar?['hang']:[],hang:['core'],add:['core']};
  const WARM=[['Katze-Kuh, 10×','cat-stretch'],['Brust öffnen & Armkreisen, 30 Sek','dynamic-chest-stretch'],['10 langsame Kniebeugen','bodyweight-squat'],['Hampelmann locker, 30 Sek','rope-jumping']];
  const COOL=[['Hüftbeuger dehnen, je Seite 45 Sek – gegen das Sitzen','kneeling-hip-flexor'],['Oberschenkel-Rückseite, je Seite 30 Sek','hamstring-stretch'],['Brust im Türrahmen dehnen, 45 Sek','dynamic-chest-stretch'],['Kindhaltung, 45 Sek ruhig atmen','childs-pose']];
  const close=()=>{clearInterval(W.run);clearInterval(W.restT);wake(false);view.innerHTML='';render()};
@@ -597,7 +600,7 @@ function openWorkout(type){
  warm();
 }
 
-S=Object.assign(fresh(),loadLocal()||{});checkPenalty();checkRaid();render();
+S=Object.assign(fresh(),loadLocal()||{});if(S.lv.chin!==undefined&&S.lv.ngrip===undefined){S.lv.ngrip=S.lv.chin>=3?1:0;S.tg.ngrip=cur('ngrip').lo;S.st.ngrip=0}checkPenalty();checkRaid();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 }
 </script>
